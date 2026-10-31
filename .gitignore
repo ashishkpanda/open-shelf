@@ -1,0 +1,8 @@
+# Official handbooks may not be redistributed
+*.pdf
+
+.DS_Store
+
+# Local working files (extracted handbook text, page renders, tools)
+.work/
+.playwright-mcp/

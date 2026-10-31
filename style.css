@@ -1,0 +1,38 @@
+/* Extras the Tailwind CDN build doesn't cover */
+
+/* `hidden` must win over Tailwind display utilities like `flex` */
+[hidden] { display: none !important; }
+
+/* ---------- lesson stage: 16:9 box whose text scales with its width (container query units) ---------- */
+.stage { container-type: inline-size; aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: #fff; }
+.stage > .scene { position: absolute; inset: 0; }
+.st-pad { padding: 4cqw 5cqw; }
+.st-huge { font-size: 12cqw; line-height: 1; }
+.st-h1 { font-size: 5.6cqw; }
+.st-h2 { font-size: 3.8cqw; line-height: 1.15; }
+.st-h3 { font-size: 2.8cqw; }
+.st-body { font-size: 2.9cqw; line-height: 1.35; }
+.st-small { font-size: 2.3cqw; line-height: 1.35; }
+.st-tiny { font-size: 1.7cqw; }
+.st-kicker { font-size: 2cqw; }
+.st-icon { font-size: 3cqw; line-height: 1.1; }
+
+/* Fullscreen player box: centre the 16:9 stage */
+#player-box:fullscreen { background: #000; display: flex; flex-direction: column; justify-content: center; width: 100vw; height: 100vh; }
+#player-box:fullscreen .stage { width: min(100vw, calc((100vh - 9rem) * 16 / 9)); margin: 0 auto; }
+#player-box:-webkit-full-screen { background: #000; display: flex; flex-direction: column; justify-content: center; width: 100vw; height: 100vh; }
+#player-box:-webkit-full-screen .stage { width: min(100vw, calc((100vh - 9rem) * 16 / 9)); margin: 0 auto; }
+
+/* Scrubber with checkpoint markers */
+.scrub { position: relative; height: 1.25rem; }
+.scrub input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; accent-color: #f59e0b; }
+.scrub .mark { position: absolute; top: 0.2rem; width: 0.5rem; height: 0.5rem; border-radius: 9999px; transform: translateX(-50%); pointer-events: none; }
+
+/* Flashcard flip */
+.flip { perspective: 1200px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 450ms ease; transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
