@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open Shelf</title>
+  <meta name="description" content="A small shelf of free, self-made study tools.">
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: 2.25rem; margin: 0; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); margin: .5rem 0 2.5rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: 1.25rem; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+    a.card:hover, a.card:focus-visible { border-color: var(--accent); box-shadow: 0 4px 16px rgb(15 23 42 / .08); outline: none; }
+    .card h2 { font-size: 1.15rem; margin: .5rem 0 .25rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+    .tag { font-size: .75rem; font-weight: 600; background: #fef3c7; color: #92400e; border-radius: 999px; padding: .1rem .55rem; }
+    .icon { font-size: 1.6rem; }
+    footer { color: var(--muted); font-size: .8rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Open Shelf</h1>
+    <p class="lead">Free study tools, one topic per shelf.</p>
+    <div class="grid">
+      <!-- One card per topic folder in this repo -->
+      <a class="card" href="sg-driving-theory/">
+        <div class="icon" aria-hidden="true">🚗</div>
+        <h2>SG Driving Theory</h2>
+        <p>Animated lessons, flashcards and practice tests for Singapore's theory tests.</p>
+        <div class="tags"><span class="tag">BTT</span><span class="tag">FTT</span><span class="tag">RTT</span></div>
+      </a>
+    </div>
+    <footer>Original practice material for personal study.</footer>
+  </main>
+</body>
+</html>
