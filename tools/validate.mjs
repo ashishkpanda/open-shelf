@@ -12,6 +12,8 @@ const onlyCh = args.includes("--chapter") ? +args[args.indexOf("--chapter") + 1]
 // Expected test-question counts per chapter (multiples of 4 so the 4 tests stay balanced; total 200).
 const EXPECT = {
   btt: { 0: 0, 1: 12, 2: 16, 3: 20, 4: 12, 5: 20, 6: 12, 7: 20, 8: 20, 9: 20, 10: 16, 11: 8, 12: 16, 13: 8 },
+  ftt: { 0: 8, 1: 12, 2: 16, 3: 12, 4: 12, 5: 20, 6: 16, 7: 16, 8: 8, 9: 16, 10: 16, 11: 16, 12: 8, 13: 16, 14: 8 },
+  rtt: { 0: 8, 1: 16, 2: 16, 3: 12, 4: 12, 5: 12, 6: 16, 7: 20, 8: 12, 9: 16, 10: 20, 11: 16, 12: 16, 13: 8 },
 };
 
 const sandbox = { console, URLSearchParams, location: { search: "" }, localStorage: undefined };

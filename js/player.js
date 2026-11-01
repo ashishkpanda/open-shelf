@@ -297,11 +297,22 @@
       else if (playing) narrate(sceneIdx);
     }
     audioBtn.onclick = () => { setAudio(!audio); SGDT.update(th.id, p => { p.settings.audio = audio; }); };
+    // Real fullscreen where the browser allows it on an element; iPhone Safari doesn't,
+    // so fall back to a CSS "fill the screen" mode there.
+    const box = $("player-box");
+    const realFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    const setFill = on => {
+      box.classList.toggle("fill-screen", on);
+      document.documentElement.classList.toggle("no-scroll", on);
+      $("fs").textContent = on ? "✕" : "⛶";
+      $("fs").setAttribute("aria-label", on ? "Exit fullscreen" : "Fullscreen");
+    };
     $("fs").onclick = () => {
-      const box = $("player-box");
       if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else if (box.requestFullscreen) box.requestFullscreen();
-      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else if (box.classList.contains("fill-screen")) setFill(false);
+      else if (realFs && box.requestFullscreen) box.requestFullscreen().catch(() => setFill(true));
+      else if (realFs && box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+      else setFill(true);
     };
     const onKey = ev => {
       if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(ev.target.tagName) && ev.key !== " ") return;
@@ -331,6 +342,7 @@
         if (sceneIdx >= 0) saveProgress();
         document.removeEventListener("keydown", onKey);
         document.removeEventListener("visibilitychange", onHide);
+        document.documentElement.classList.remove("no-scroll");
       },
     };
   }

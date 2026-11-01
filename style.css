@@ -23,6 +23,21 @@
 #player-box:-webkit-full-screen { background: #000; display: flex; flex-direction: column; justify-content: center; width: 100vw; height: 100vh; }
 #player-box:-webkit-full-screen .stage { width: min(100vw, calc((100vh - 9rem) * 16 / 9)); margin: 0 auto; }
 
+/* Fallback for browsers without element fullscreen (iPhone Safari): fill the viewport */
+#player-box.fill-screen {
+  position: fixed; inset: 0; z-index: 100; border-radius: 0; background: #000;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+#player-box.fill-screen .stage { width: min(100vw, calc((100dvh - 9rem) * 16 / 9)); margin: 0 auto; }
+html.no-scroll, html.no-scroll body { overflow: hidden; }
+
+/* In any fullscreen mode, give the picture as much height as possible on short (landscape phone) screens */
+#player-box:fullscreen #subtitle, #player-box.fill-screen #subtitle { min-height: 0; padding-top: .4rem; padding-bottom: .4rem; font-size: .85rem; }
+@media (max-height: 500px) {
+  #player-box:fullscreen .stage, #player-box.fill-screen .stage { width: min(100vw, calc((100dvh - 6.5rem) * 16 / 9)); }
+}
+
 /* Scrubber with checkpoint markers */
 .scrub { position: relative; height: 1.25rem; }
 .scrub input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; accent-color: #f59e0b; }

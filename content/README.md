@@ -3,10 +3,12 @@
 Each chapter is one file, `content/<theory>/chNN.js`, loaded by `index.html` after `meta.js`.
 Check your work with `node tools/validate.mjs btt --chapter N` (and without `--chapter` for totals).
 
+Theories: `btt`, `ftt`, `rtt`. Each chapter calls `SGDT.addChapter("<theory>", {...})` and refs use that handbook's prefix: `"BTT p.52"`, `"FTT p.14"`, `"RTT p.43"`.
+
 ## Ground rules
 
 1. **Facts come from the handbook; words and pictures are ours.** Never copy sentences from the handbook. Rephrase completely, in plain friendly English, as a tutor talking to a learner. No images are taken from the PDFs. Signs and scenes are drawn with our SVG helpers.
-2. Every checkpoint, card and question has `ref: "BTT p.NN"` using the handbook's **printed** page number (shown in the page footer). In the extracted text, `===== PAGE k =====` is PDF page k, and for BTT the **printed page is k − 1**.
+2. Every checkpoint, card and question has `ref: "BTT p.NN"` (or FTT/RTT) using the handbook's **printed** page number (shown in the page header or footer). In the extracted text, `===== PAGE k =====` is PDF page k, and for all three handbooks the **printed page is k − 1**.
 3. Only test what the handbook actually says. If a fact isn't in the handbook, don't put it in a question.
 4. Singapore drives on the **left**. Roundabouts go clockwise. Give way to traffic from the right at roundabouts.
 
