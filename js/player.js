@@ -87,8 +87,12 @@
             <div class="bg-slate-800 text-white px-3 pt-2 pb-3">
               <div class="scrub" id="scrub">
                 <input id="seek" type="range" min="0" max="${total}" step="0.1" value="0" aria-label="Seek">
-                ${tl.checkpoints.map(c => `<span class="mark bg-white/80" data-cp="${c.id}" style="left:${(c.time / total * 100).toFixed(2)}%" title="Checkpoint"></span>`).join("")}
+                ${tl.checkpoints.map(c => `<span class="mark bg-white/80" data-cp="${c.id}" style="left:${(c.time / total * 100).toFixed(2)}%" title="Checkpoint quiz"></span>`).join("")}
               </div>
+              ${tl.checkpoints.length ? `<div class="flex justify-end gap-3 mt-1 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-white/80"></span>Quiz ahead</span>
+                <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>Quiz answered</span>
+              </div>` : ""}
               <div class="flex flex-wrap items-center gap-1 sm:gap-2 mt-2 text-sm">
                 <button id="play" class="w-10 h-9 rounded bg-white/10 hover:bg-white/20" aria-label="Play">▶</button>
                 <button id="back10" class="px-2 h-9 rounded bg-white/10 hover:bg-white/20" aria-label="Back 10 seconds">−10s</button>

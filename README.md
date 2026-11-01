@@ -7,7 +7,17 @@ A static study site for the Singapore theory tests. For each theory you get:
 3. **Practice tests**: four 50-question tests in the real format (pass mark 45, optional 50-minute timer).
 4. **Results**: a pass-confidence estimate, plus the chapters to revise, linking back into the lessons.
 
-**Status:** BTT is complete (14 chapters, ~93 min of lessons, 184 flashcards, 200 test questions). FTT and RTT are coming.
+**Status:** all three theories are complete.
+
+| Theory | Chapters | Lessons | Flashcards | Test questions |
+|---|---|---|---|---|
+| BTT (Basic Theory) | 14 | ~93 min | 184 | 200 |
+| FTT (Final Theory, car) | 15 | ~93 min | 203 | 200 |
+| RTT (Riding Theory, motorcycle) | 14 | ~96 min | 192 | 200 |
+
+The BTT and FTT format (50 questions, 45 to pass, 50 minutes) matches published sources. RTT is assumed to use the same format.
+
+On the lesson progress bar, white dots mark checkpoint quizzes still ahead and green dots mark ones already answered.
 
 All content is original wording and artwork. The official handbooks were used only as a fact source. They are **not** in this repo (`*.pdf` is git-ignored); get them from the [Singapore Police Force](https://www.police.gov.sg).
 
@@ -43,7 +53,7 @@ js/player.js        lesson player (timeline, checkpoints, narration, chapter lis
 js/flashcards.js
 js/tests.js         test runner, review, scoring and pass confidence
 js/app.js           router, theory selector, overview and results pages
-content/btt/        meta.js + one file per chapter (ch00–ch13)
+content/<theory>/   meta.js + one file per chapter (btt, ftt, rtt)
 content/README.md   how to write or edit lesson content
 tools/validate.mjs  content checker
 ```
@@ -53,7 +63,7 @@ tools/validate.mjs  content checker
 See [`content/README.md`](content/README.md) for the format. After any change, run:
 
 ```sh
-node tools/validate.mjs btt              # whole theory
+node tools/validate.mjs btt              # whole theory (btt, ftt or rtt)
 node tools/validate.mjs btt --chapter 7  # one chapter
 ```
 
