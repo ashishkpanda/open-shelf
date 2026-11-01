@@ -3,90 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SG Driving Theory</title>
-  <meta name="description" content="Animated lessons, flashcards and practice tests for the Singapore Basic, Final and Riding Theory tests.">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="style.css">
+  <title>Open Shelf</title>
+  <meta name="description" content="A small shelf of free, self-made study tools.">
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: 2.25rem; margin: 0; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); margin: .5rem 0 2.5rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: 1.25rem; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+    a.card:hover, a.card:focus-visible { border-color: var(--accent); box-shadow: 0 4px 16px rgb(15 23 42 / .08); outline: none; }
+    .card h2 { font-size: 1.15rem; margin: .5rem 0 .25rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+    .tag { font-size: .75rem; font-weight: 600; background: #fef3c7; color: #92400e; border-radius: 999px; padding: .1rem .55rem; }
+    .icon { font-size: 1.6rem; }
+    footer { color: var(--muted); font-size: .8rem; margin-top: 3rem; }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
-
-  <header class="bg-slate-900 text-white">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="#/" class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-black">SG</span>
-        <span class="font-bold tracking-tight">Driving Theory</span>
+<body>
+  <main>
+    <h1>Open Shelf</h1>
+    <p class="lead">Free study tools, one topic per shelf.</p>
+    <div class="grid">
+      <!-- One card per topic folder in this repo -->
+      <a class="card" href="sg-driving-theory/">
+        <div class="icon" aria-hidden="true">🚗</div>
+        <h2>SG Driving Theory</h2>
+        <p>Animated lessons, flashcards and practice tests for Singapore's theory tests.</p>
+        <div class="tags"><span class="tag">BTT</span><span class="tag">FTT</span><span class="tag">RTT</span></div>
       </a>
-      <label class="flex items-center gap-2 text-sm">
-        <span class="text-slate-300 hidden sm:inline">Theory</span>
-        <select id="theory-select" aria-label="Select a theory"
-          class="bg-slate-800 border border-slate-600 rounded-md px-2 py-1.5 text-white focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
-      </label>
     </div>
-    <nav id="steps" class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto text-sm" hidden></nav>
-  </header>
-
-  <main id="view" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6"></main>
-
-  <footer class="text-xs text-slate-500 text-center px-4 py-6">
-    Original practice material for personal study. Not affiliated with the Singapore Police Force.
-    Official handbooks: <a class="underline" href="https://www.police.gov.sg/e-Services/Traffic/Driving-Licence" target="_blank" rel="noopener">police.gov.sg</a>
-  </footer>
-
-  <script src="js/core.js"></script>
-  <script src="js/scenes.js"></script>
-  <script src="js/signs.js"></script>
-  <!-- BTT content: one file per chapter -->
-  <script src="content/btt/meta.js"></script>
-  <script src="content/btt/ch00.js"></script>
-  <script src="content/btt/ch01.js"></script>
-  <script src="content/btt/ch02.js"></script>
-  <script src="content/btt/ch03.js"></script>
-  <script src="content/btt/ch04.js"></script>
-  <script src="content/btt/ch05.js"></script>
-  <script src="content/btt/ch06.js"></script>
-  <script src="content/btt/ch07.js"></script>
-  <script src="content/btt/ch08.js"></script>
-  <script src="content/btt/ch09.js"></script>
-  <script src="content/btt/ch10.js"></script>
-  <script src="content/btt/ch11.js"></script>
-  <script src="content/btt/ch12.js"></script>
-  <script src="content/btt/ch13.js"></script>
-  <!-- FTT content -->
-  <script src="content/ftt/meta.js"></script>
-  <script src="content/ftt/ch00.js"></script>
-  <script src="content/ftt/ch01.js"></script>
-  <script src="content/ftt/ch02.js"></script>
-  <script src="content/ftt/ch03.js"></script>
-  <script src="content/ftt/ch04.js"></script>
-  <script src="content/ftt/ch05.js"></script>
-  <script src="content/ftt/ch06.js"></script>
-  <script src="content/ftt/ch07.js"></script>
-  <script src="content/ftt/ch08.js"></script>
-  <script src="content/ftt/ch09.js"></script>
-  <script src="content/ftt/ch10.js"></script>
-  <script src="content/ftt/ch11.js"></script>
-  <script src="content/ftt/ch12.js"></script>
-  <script src="content/ftt/ch13.js"></script>
-  <script src="content/ftt/ch14.js"></script>
-  <!-- RTT content -->
-  <script src="content/rtt/meta.js"></script>
-  <script src="content/rtt/ch00.js"></script>
-  <script src="content/rtt/ch01.js"></script>
-  <script src="content/rtt/ch02.js"></script>
-  <script src="content/rtt/ch03.js"></script>
-  <script src="content/rtt/ch04.js"></script>
-  <script src="content/rtt/ch05.js"></script>
-  <script src="content/rtt/ch06.js"></script>
-  <script src="content/rtt/ch07.js"></script>
-  <script src="content/rtt/ch08.js"></script>
-  <script src="content/rtt/ch09.js"></script>
-  <script src="content/rtt/ch10.js"></script>
-  <script src="content/rtt/ch11.js"></script>
-  <script src="content/rtt/ch12.js"></script>
-  <script src="content/rtt/ch13.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/flashcards.js"></script>
-  <script src="js/tests.js"></script>
-  <script src="js/app.js"></script>
+    <footer>Original practice material for personal study.</footer>
+  </main>
 </body>
 </html>
