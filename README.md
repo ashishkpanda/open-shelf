@@ -1,6 +1,6 @@
 # Open Shelf
 
-A collection of static study tools. Each topic lives in its own folder and is self-contained (no build step).
+A tutorial and learning platform for all kinds of subjects. Each topic lives in its own folder and is self-contained (no build step).
 
 | Topic | Folder | What it is |
 |---|---|---|
