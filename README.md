@@ -2,6 +2,8 @@
 
 A tutorial and learning platform for all kinds of subjects. Each topic lives in its own folder and is self-contained (no build step).
 
+**Live site: https://open-shelf-bdjm.onrender.com/** (hosted on Render's free tier; the first load after a while idle can take up to a minute.)
+
 | Topic | Folder | What it is |
 |---|---|---|
 | SG Driving Theory | [`sg-driving-theory/`](sg-driving-theory/) | Lessons, flashcards and practice tests for Singapore's BTT, FTT and RTT |
